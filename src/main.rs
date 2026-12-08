@@ -5,7 +5,7 @@ use regex::Regex;
 use std::env;
 use std::fs::File;
 use std::io::{Read, Write};
-use zip::{write::FileOptions, ZipArchive, ZipWriter};
+use zip::{write::SimpleFileOptions, ZipArchive, ZipWriter};
 
 /// 地图标志位查询（保持最高效的 AhoCorasick 多模式匹配）
 fn check_flags_optimized(data: &str) {
@@ -420,7 +420,7 @@ fn main() -> Result<()> {
     println!("[\u{23f3}] 正在重新打包并回写数据...");
     let out_file = File::create(&file_path).context("创建输出文件失败，请检查文件占用")?;
     let mut zip_writer = ZipWriter::new(out_file);
-    let options = FileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+    let options = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
 
     if !meta_data.is_empty() {
         zip_writer.start_file("meta", options)?;
